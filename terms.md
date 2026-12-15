@@ -2,8 +2,7 @@ TERMS OF SERVICE
 Last updated: 15 dec 2026
 
 1. About Voicall
-Voicall is a voice-over-internet service operated by voicall ("Voicall", "we", "us", "our"), a company registered in Nigeria with RC number [RC NUMBER] and registered address [ADDRESS].
-
+Voicall is a voice-over-internet service operated by voicall ("Voicall", "we", "us", "our").
 Voicall lets you make voice calls to other Voicall users over Wi-Fi or mobile data. Calls are carried over the internet using WebRTC technology. Voicall does not connect to normal phone numbers (PSTN) and does not use your airtime.
 
 By creating an account or using Voicall, you agree to these Terms. If you do not agree, do not use the app.
