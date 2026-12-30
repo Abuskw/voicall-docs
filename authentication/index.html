@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication — How OTP Verification Works in Voicall</title>
+  <meta name="description" content="Voicall uses SMS One-Time Password (OTP) authentication. A 6-digit code is sent via SMS on sign-up and login to verify the user's phone number.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <img src="/assets/images/logo.svg" alt="Voicall" class="logo-mark">
+      Voicall
+    </a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <nav class="site-nav">
+      <a href="/about/">About</a>
+      <a href="/products/">Products</a>
+      <a href="/authentication/">Authentication</a>
+      <a href="/contact/">Contact</a>
+      <a href="/#download" class="nav-cta">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p class="breadcrumb"><a href="/">Home</a> / Authentication</p>
+      <h1>Authentication — How OTP verification works</h1>
+      <p>Voicall uses SMS One-Time Password (OTP) verification for user authentication. A 6-digit code is sent via SMS to the user's phone number on sign-up and login.</p>
+    </div>
+  </div>
+
+  <article class="page-content">
+
+    <h2>Why OTP is used</h2>
+    <p>Voicall accounts are tied to a <strong>phone number</strong>. Before a user can access the app, we verify that they own that phone number by sending a <strong>6-digit One-Time Password</strong> (OTP) via SMS.</p>
+
+    <h3>OTP is used for</h3>
+    <ul>
+      <li><strong>Account creation</strong> — a new user verifies their phone number on sign-up</li>
+      <li><strong>Login</strong> — a returning user verifies their phone number when logging in on a new device</li>
+      <li><strong>Account security</strong> — prevents unauthorised access to a phone number</li>
+    </ul>
+
+    <h3>OTP is NOT used for</h3>
+    <ul>
+      <li>Marketing or promotional messages</li>
+      <li>Bulk messaging</li>
+      <li>Notifications (call alerts are sent via push notification, not SMS)</li>
+    </ul>
+
+    <p><strong>Our SMS messages are transactional only.</strong> The OTP SMS is sent only in response to the user's own request — during sign-up or login.</p>
+
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 40px 0;">
+
+    <h2>The OTP flow — step by step</h2>
+
+    <h3>Step 1 — User opens Voicall and enters their phone number</h3>
+    <p>The user opens the Voicall app on their Android phone and enters their Nigerian phone number.</p>
+    <div class="screenshots">
+      <div class="screenshot">
+        <img src="/assets/images/01-phone-entry.png" alt="Voicall — phone number entry screen" onerror="this.parentElement.style.display='none'">
+        <div class="screenshot-caption">Phone number entry</div>
+      </div>
+    </div>
+
+    <h3>Step 2 — Voicall generates a 6-digit OTP</h3>
+    <p>Our backend receives the phone number and generates a random 6-digit numeric code. The code is stored in a secure cache with a <strong>5-minute expiry</strong> and a limit of <strong>3 verification attempts</strong> per code.</p>
+
+    <h3>Step 3 — The OTP is sent via SMS (Termii)</h3>
+    <p>Our backend sends the 6-digit code to the user's phone number via <strong>Termii</strong>, our SMS gateway.</p>
+    <p><strong>Example SMS:</strong></p>
+    <blockquote>
+      Your Voicall verification code is <strong>482913</strong>. It is valid for 5 minutes. Do not share it with anyone.
+    </blockquote>
+    <p>The SMS is sent from our registered Sender ID: <strong>Voicall</strong>.</p>
+
+    <h3>Step 4 — User enters the OTP in the Voicall app</h3>
+    <p>The user receives the SMS and enters the 6-digit code in the Voicall app.</p>
+    <div class="screenshots">
+      <div class="screenshot">
+        <img src="/assets/images/02-otp-entry.png" alt="Voicall — OTP entry screen" onerror="this.parentElement.style.display='none'">
+        <div class="screenshot-caption">OTP entry screen</div>
+      </div>
+    </div>
+
+    <h3>Step 5 — Voicall verifies the OTP</h3>
+    <p>Our backend verifies the code the user entered against the code that was sent.</p>
+    <ul>
+      <li><strong>Correct code</strong> → user is authenticated → login succeeds</li>
+      <li><strong>Wrong code</strong> → login is rejected</li>
+      <li><strong>Expired code</strong> (after 5 minutes) → rejected</li>
+      <li><strong>Too many wrong attempts</strong> → rejected</li>
+    </ul>
+
+    <h3>Step 6 — User is logged in</h3>
+    <p>After successful verification, the user is logged in and can use Voicall — make and receive voice calls.</p>
+    <div class="screenshots">
+      <div class="screenshot">
+        <img src="/assets/images/03-home.png" alt="Voicall — home screen after login" onerror="this.parentElement.style.display='none'">
+        <div class="screenshot-caption">Home screen after login</div>
+      </div>
+    </div>
+
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 40px 0;">
+
+    <h2>Security features of OTP verification</h2>
+    <ul>
+      <li><strong>6-digit numeric code</strong> — one-time use only</li>
+      <li><strong>5-minute expiry</strong> — codes cannot be reused</li>
+      <li><strong>3 verification attempts</strong> — the code is invalidated after 3 wrong attempts</li>
+      <li><strong>Rate limiting</strong> — users cannot request unlimited OTPs (cooldown between requests)</li>
+      <li><strong>Server-side validation</strong> — codes are verified on our backend, not the app</li>
+      <li><strong>No codes are stored in the app</strong> — the app never sees the correct code</li>
+    </ul>
+
+    <h2>What the SMS looks like</h2>
+    <table>
+      <tr><th>Sender ID</th><td>Voicall</td></tr>
+      <tr><th>Message type</th><td>Transactional OTP</td></tr>
+      <tr><th>Message text</th><td>Your Voicall verification code is XXXXXX. It is valid for 5 minutes. Do not share it with anyone.</td></tr>
+      <tr><th>Frequency</th><td>One SMS per login request — only when the user actively requests it</td></tr>
+    </table>
+
+    <h2>OTP use case — how it aligns with Sender ID registration</h2>
+    <p>Voicall is applying for a <strong>Sender ID</strong> to be used <strong>only</strong> for transactional OTP messages:</p>
+    <table>
+      <tr><th>Purpose</th><th>SMS sent</th></tr>
+      <tr><td>User creates account (phone verification)</td><td>Yes — one 6-digit OTP</td></tr>
+      <tr><td>User logs in on new device</td><td>Yes — one 6-digit OTP</td></tr>
+      <tr><td>Marketing or promotions</td><td><strong>Never</strong></td></tr>
+      <tr><td>Bulk messaging</td><td><strong>Never</strong></td></tr>
+      <tr><td>Notifications</td><td><strong>Never</strong></td></tr>
+    </table>
+    <p><strong>The Sender ID is used exclusively for OTP authentication.</strong></p>
+
+    <h2>Try the OTP flow yourself</h2>
+    <p>We have a live web version of the OTP flow — the same backend the Android app uses. Enter any Nigerian phone number and you will receive a 6-digit OTP via SMS from <strong>Voicall</strong>.</p>
+    <p><a href="/otp-test/" class="btn btn-primary">Open the OTP test page →</a></p>
+
+    <h2>Contact</h2>
+    <p>
+      <strong>Voicall is a product of Xen Limited</strong><br>
+      [FULL ADDRESS FROM CAC CERTIFICATE], Nigeria<br>
+      Email: <a href="mailto:[YOUR BUSINESS EMAIL]">[YOUR BUSINESS EMAIL]</a><br>
+      Phone: [YOUR NIGERIAN PHONE NUMBER]
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Voicall</h3>
+      <p>A voice calling app for Nigeria. Call your people over data — no airtime, no chat, just calls.</p>
+      <p style="font-size: 13px; color: #6F7976;">Voicall is a product of Xen Limited.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="/products/">Voicall</a></li>
+        <li><a href="/authentication/">Authentication</a></li>
+        <li><a href="/#download">Download</a></li>
+        <li><a href="/otp-test/">OTP test</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About Xen Limited</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Xen Limited. Voicall is a product of Xen Limited.</span>
+    <span>Not for emergency calls — dial 112.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js"></script>
+</body>
+</html>
