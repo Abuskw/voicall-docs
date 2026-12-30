@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Voicall</title>
+  <meta name="description" content="Voicall Privacy Policy — how Xen Limited collects, uses, and protects your personal data under the NDPA 2023.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <img src="/assets/images/logo.svg" alt="Voicall" class="logo-mark">
+      Voicall
+    </a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <nav class="site-nav">
+      <a href="/about/">About</a>
+      <a href="/products/">Products</a>
+      <a href="/authentication/">Authentication</a>
+      <a href="/contact/">Contact</a>
+      <a href="/#download" class="nav-cta">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p class="breadcrumb"><a href="/">Home</a> / Privacy Policy</p>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: 30 December 2025</p>
+    </div>
+  </div>
+
+  <article class="page-content">
+
+    <p>This Privacy Policy explains how <strong>Xen Limited</strong> ("Voicall", "we", "us", "our") collects, uses, and protects your personal data when you use the Voicall app.</p>
+    <p>We comply with the <strong>Nigeria Data Protection Act 2023 ("NDPA")</strong> and the guidance of the <strong>Nigeria Data Protection Commission ("NDPC")</strong>.</p>
+
+    <h2>1. Who we are (Data Controller)</h2>
+    <table>
+      <tr><th>Data Controller</th><td>Xen Limited (owner and operator of Voicall)</td></tr>
+      <tr><th>RC number</th><td>[YOUR RC NUMBER]</td></tr>
+      <tr><th>Registered address</th><td>No 3 Tudun Wada<br>Katsina<br>Katsina State<br>Nigeria</td></tr>
+      <tr><th>Contact</th><td><a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a></td></tr>
+      <tr><th>Phone</th><td><a href="tel:+2348132048409">+234 813 204 8409</a></td></tr>
+    </table>
+    <p><strong>Voicall is a product of Xen Limited.</strong> Xen Limited is the data controller for Voicall.</p>
+
+    <h2>2. What we collect</h2>
+    <p>We collect only the data needed to run Voicall:</p>
+    <table>
+      <tr><th>Category</th><th>What we collect</th><th>Why</th></tr>
+      <tr><td>Identity</td><td>Phone number, name, optional profile photo</td><td>Account, calls, display name</td></tr>
+      <tr><td>Authentication</td><td>One-time passwords (OTP) sent by SMS via Termii</td><td>Phone number verification at signup and login</td></tr>
+      <tr><td>Contacts</td><td>Phone numbers from your device's contact list — hashed on your device before upload</td><td>To find friends on Voicall (opt-in)</td></tr>
+      <tr><td>Call metadata</td><td>Caller ID, callee ID, start time, end time, duration, state</td><td>Call history, safety, blocking, abuse handling</td></tr>
+      <tr><td>Device</td><td>Firebase Cloud Messaging (FCM) token, device platform, app version</td><td>Push notifications, including incoming calls</td></tr>
+      <tr><td>Diagnostics</td><td>Crash stack traces, device model, OS version, app version</td><td>Bug fixing (Firebase Crashlytics)</td></tr>
+      <tr><td>Advertising ID</td><td>Device advertising identifier</td><td>Advertising (Google AdMob)</td></tr>
+    </table>
+    <p>We do <strong>not</strong> collect:</p>
+    <ul>
+      <li><strong>Call audio content</strong> — calls are transmitted over WebRTC (encrypted DTLS-SRTP) and are not recorded or stored</li>
+      <li>Your location</li>
+      <li>Your government ID (NIN, passport, etc.)</li>
+      <li>Any data from other apps on your device</li>
+    </ul>
+
+    <h2>3. Contacts — how we handle them</h2>
+    <p>When you tap <strong>"Allow contacts access"</strong>:</p>
+    <ol>
+      <li>Voicall reads your device's contact list</li>
+      <li>Each phone number is <strong>normalised and hashed on your device</strong></li>
+      <li>Only the <strong>hashes</strong> — never raw phone numbers — are sent to our server</li>
+      <li>Our server checks the hashes against registered Voicall users</li>
+      <li>We return a <strong>list of matches</strong> (names of friends already on Voicall)</li>
+      <li><strong>Hashes are not stored</strong> beyond the request</li>
+    </ol>
+    <p><strong>Adding contacts:</strong> When you tap "Add contact" in Voicall, we write a new entry to your phone's contact list (the same way WhatsApp does). We need <code>WRITE_CONTACTS</code> permission for this. The contact is written to your device — not to our servers. If you already have a contact with the same number, no duplicate is created.</p>
+    <p>Your contact list is <strong>never uploaded in plain form</strong>, is <strong>never stored</strong>, and is <strong>never sold</strong>.</p>
+
+    <h2>4. How we use your data (lawful basis)</h2>
+    <p>Under section 25 of the NDPA, we process your data on these bases:</p>
+    <table>
+      <tr><th>Purpose</th><th>Lawful basis</th></tr>
+      <tr><td>Account creation and login</td><td>Contract — you ask us to provide the service</td></tr>
+      <tr><td>Calls and call history</td><td>Contract — core to the service</td></tr>
+      <tr><td>Push notifications (including incoming calls)</td><td>Contract — necessary to receive calls</td></tr>
+      <tr><td>Contacts matching</td><td>Consent — you tap "Allow contacts access"</td></tr>
+      <tr><td>Blocking, reporting, abuse handling</td><td>Legitimate interest — keeping users safe</td></tr>
+      <tr><td>Crash reports and debugging</td><td>Legitimate interest — fixing bugs</td></tr>
+      <tr><td>Advertising</td><td>Consent — via AdMob and your Android ad settings</td></tr>
+      <tr><td>Legal obligations</td><td>Legal obligation — if required by NDPC, NCC, or a court</td></tr>
+    </table>
+    <p>You can withdraw consent for <strong>contacts matching</strong> at any time by removing the permission in your phone's Settings. Withdrawing does not affect prior processing.</p>
+
+    <h2>5. Who we share your data with (sub-processors)</h2>
+    <p>We use trusted third-party services. Each is bound by a <strong>Data Processing Agreement</strong> with us and is required to protect your data under the NDPA. Some of these services operate outside Nigeria — see section 7.</p>
+    <table>
+      <tr><th>Service</th><th>What they do</th><th>Where</th></tr>
+      <tr><td>Termii</td><td>Sends SMS one-time passwords</td><td>Nigeria</td></tr>
+      <tr><td>Google Firebase (FCM, Crashlytics)</td><td>Push notifications, crash reports</td><td>United States</td></tr>
+      <tr><td>Cloudinary</td><td>Stores profile photos</td><td>United States / Europe</td></tr>
+      <tr><td>Render</td><td>Hosts our backend API</td><td>United States</td></tr>
+      <tr><td>Neon</td><td>Hosts our database (PostgreSQL)</td><td>Europe</td></tr>
+      <tr><td>Upstash</td><td>Hosts our Redis cache</td><td>Europe</td></tr>
+      <tr><td>Metered (TURN)</td><td>Relays WebRTC audio when direct connection is not possible</td><td>United States / global</td></tr>
+      <tr><td>Google AdMob</td><td>Displays advertisements</td><td>Global</td></tr>
+    </table>
+    <p>We also share data:</p>
+    <ul>
+      <li>When <strong>required by law</strong> (NDPC, NCC, law enforcement, court order)</li>
+      <li>To <strong>protect users</strong> from harm or abuse (e.g. reporting a user to authorities when legally required)</li>
+      <li>In connection with a <strong>sale, merger, or acquisition</strong> of our business — you will be notified before data is transferred</li>
+    </ul>
+    <p><strong>We do not sell your personal data.</strong></p>
+
+    <h2>6. Data retention</h2>
+    <table>
+      <tr><th>Data</th><th>How long we keep it</th></tr>
+      <tr><td>Account (phone, name, photo)</td><td>Until you delete your account, then anonymised</td></tr>
+      <tr><td>Call metadata</td><td>90 days after the call ends (longer if there is an active abuse investigation)</td></tr>
+      <tr><td>Contacts hashes</td><td>Not stored beyond the matching request (seconds)</td></tr>
+      <tr><td>FCM token</td><td>Until you delete your account or the token rotates</td></tr>
+      <tr><td>Crash reports</td><td>90 days</td></tr>
+      <tr><td>OTP records</td><td>10 minutes (OTP expiry)</td></tr>
+    </table>
+    <p>After these periods, data is deleted or anonymised so it can no longer be linked to you.</p>
+
+    <h2>7. Cross-border transfers</h2>
+    <p>Some of our service providers are based <strong>outside Nigeria</strong> — in the United States and Europe. When we transfer your data to a provider outside Nigeria, we comply with <strong>sections 41–42 of the NDPA</strong>, relying on <strong>appropriate safeguards</strong> (the vendor's Data Processing Agreement + standard contractual clauses).</p>
+
+    <h2>8. Your rights under the NDPA</h2>
+    <p>You have the following rights. To exercise any of them, email <a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a>:</p>
+    <table>
+      <tr><th>Right</th><th>What it means</th></tr>
+      <tr><td>Right of access</td><td>Ask for a copy of the personal data we hold about you</td></tr>
+      <tr><td>Right to rectification</td><td>Ask us to correct inaccurate data</td></tr>
+      <tr><td>Right to erasure</td><td>Ask us to delete your data. Use Settings → Delete account for immediate self-service</td></tr>
+      <tr><td>Right to object</td><td>Object to processing based on legitimate interest</td></tr>
+      <tr><td>Right to restrict processing</td><td>Ask us to stop processing your data</td></tr>
+      <tr><td>Right to data portability</td><td>Ask for your data in a machine-readable format</td></tr>
+      <tr><td>Right to withdraw consent</td><td>Withdraw consent for contacts matching or any other consent-based processing</td></tr>
+      <tr><td>Right to lodge a complaint</td><td>Complain to the NDPC — see below</td></tr>
+    </table>
+    <p>You can delete your account yourself in <strong>Settings → Delete account</strong>. That action is immediate.</p>
+    <p>We respond to verified data subject requests within <strong>30 days</strong>.</p>
+
+    <h2>9. How we keep your data safe</h2>
+    <ul>
+      <li><strong>Encryption in transit:</strong> HTTPS/TLS for all app-to-server traffic, DTLS-SRTP for WebRTC audio</li>
+      <li><strong>Encryption at rest:</strong> our database provider (Neon) encrypts data at rest</li>
+      <li><strong>Access control:</strong> least-privilege access to production systems; API keys stored in environment variables, never in the app</li>
+      <li><strong>Data minimisation:</strong> we collect only what we need</li>
+      <li><strong>No call recording:</strong> we cannot leak what we do not store</li>
+      <li><strong>Token rotation:</strong> API keys, JWT secrets, and FCM tokens are rotated regularly</li>
+    </ul>
+    <p><strong>No system is 100% secure.</strong> If you believe your account has been compromised, contact us immediately at <a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a>.</p>
+
+    <h2>10. Breach notification</h2>
+    <p>If a data breach occurs that poses a risk to your rights and freedoms, we will notify:</p>
+    <ul>
+      <li>The <strong>NDPC</strong> within <strong>72 hours</strong> of becoming aware of the breach, as required by section 40 of the NDPA</li>
+      <li><strong>You</strong>, as soon as reasonably practicable, if the breach is likely to result in high risk to your rights</li>
+    </ul>
+
+    <h2>11. Children</h2>
+    <p>Voicall is not directed to children under 18. We do not knowingly collect personal data from anyone under 18 without parental consent.</p>
+    <p>If you believe a child under 18 has created an account, contact us at <a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a> and we will delete it.</p>
+
+    <h2>12. Advertising</h2>
+    <p>Voicall uses <strong>Google AdMob</strong> to display advertisements. AdMob may collect and use data (device identifiers, IP address, app usage) to show personalised ads.</p>
+    <p>You can opt out of personalised advertising at any time in your device settings:</p>
+    <ul>
+      <li><strong>Android:</strong> Settings → Google → Ads → "Delete advertising ID" or "Opt out of Ads Personalisation"</li>
+    </ul>
+    <p>We do not share your phone number, contacts, or call history with AdMob. Only the advertising ID, device model, and general app usage are shared with AdMob for serving ads.</p>
+    <p>For more about how Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></p>
+    <p><strong>Ads are shown:</strong></p>
+    <ul>
+      <li>In the People and Calls list (native ads between contacts)</li>
+      <li>On the "Call ended" summary screen (native ad)</li>
+    </ul>
+    <p><strong>Ads are never shown:</strong></p>
+    <ul>
+      <li>During an active call</li>
+      <li>On the incoming call screen</li>
+      <li>During dialing</li>
+    </ul>
+
+    <h2>13. Calls — end-to-end encryption</h2>
+    <p>Voicall voice calls are <strong>end-to-end encrypted using DTLS-SRTP</strong> — the standard WebRTC encryption. The audio of a call is encrypted between your phone and the other person's phone. Our servers (including the relay servers that forward encrypted packets when a direct connection is not possible) <strong>cannot decrypt the audio</strong>.</p>
+    <p>We do not record calls. We do store call metadata (who called whom, when, how long, and the outcome) to provide call history and for abuse handling — the same as WhatsApp.</p>
+
+    <h2>14. Cookies and tracking</h2>
+    <p>The Voicall <strong>Android app does not use cookies</strong>.</p>
+    <p>We do not embed third-party advertising SDKs other than Google AdMob. Firebase Crashlytics collects crash diagnostics only — it is not used for advertising.</p>
+
+    <h2>15. Changes to this Privacy Policy</h2>
+    <p>We will post any changes at <a href="https://voicall.com.ng/privacy/">https://voicall.com.ng/privacy/</a> and update the "Last updated" date. If we make material changes, we will notify you in the app or by SMS and give you <strong>30 days</strong> to object where required by the NDPA.</p>
+
+    <h2>16. Complaints to the NDPC</h2>
+    <p>If you are unhappy with how we handle your data, you have the right to lodge a complaint with the <strong>Nigeria Data Protection Commission</strong>:</p>
+    <p>
+      <strong>Nigeria Data Protection Commission</strong><br>
+      Website: <a href="https://ndpc.gov.ng" target="_blank" rel="noopener">https://ndpc.gov.ng</a><br>
+      Email: <a href="mailto:info@ndpc.gov.ng">info@ndpc.gov.ng</a>
+    </p>
+    <p>We ask that you contact us first at <a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a> so we can try to resolve the issue.</p>
+
+    <h2>17. Contact</h2>
+    <p>
+      <strong>Data Controller:</strong> Xen Limited<br>
+      <strong>Registered address:</strong> No 3 Tudun Wada, Katsina, Katsina State, Nigeria<br>
+      <strong>RC number:</strong> [YOUR RC NUMBER]<br>
+      <strong>Email:</strong> <a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a><br>
+      <strong>Phone:</strong> <a href="tel:+2348132048409">+234 813 204 8409</a>
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Voicall</h3>
+      <p>A voice calling app for Nigeria. Call your people over data — no airtime, no chat, just calls.</p>
+      <p style="font-size: 13px; color: #6F7976;">Voicall is a product of Xen Limited.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="/products/">Voicall</a></li>
+        <li><a href="/authentication/">Authentication</a></li>
+        <li><a href="/#download">Download</a></li>
+        <li><a href="/otp-test/">OTP test</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About Xen Limited</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Xen Limited. Voicall is a product of Xen Limited.</span>
+    <span>Not for emergency calls — dial 112.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js"></script>
+</body>
+</html>
