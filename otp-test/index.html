@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voicall OTP Test — Try SMS Verification</title>
+  <meta name="description" content="Live OTP verification demo — enter a Nigerian phone number, receive a 6-digit code via SMS, verify. Same backend as the Voicall Android app.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <img src="/assets/images/logo.svg" alt="Voicall" class="logo-mark">
+      Voicall
+    </a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <nav class="site-nav">
+      <a href="/about/">About</a>
+      <a href="/products/">Products</a>
+      <a href="/authentication/">Authentication</a>
+      <a href="/contact/">Contact</a>
+      <a href="/#download" class="nav-cta">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/authentication/">Authentication</a> / OTP test</p>
+      <h1>OTP Verification Test</h1>
+      <p>Enter a Nigerian phone number. Voicall sends a 6-digit OTP via SMS from sender ID <strong>Voicall</strong>. Enter the code to verify — the same backend the Voicall Android app uses.</p>
+    </div>
+  </div>
+
+  <div class="otp-test">
+
+    <div id="step1">
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" placeholder="e.g. 08132048409" autocomplete="tel">
+      <button id="sendBtn" onclick="sendOtp()">Send OTP</button>
+    </div>
+
+    <div id="step2" style="display:none; margin-top: 24px;">
+      <label for="otp">Enter the 6-digit code from the SMS</label>
+      <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
+      <button id="verifyBtn" onclick="verifyOtp()">Verify</button>
+    </div>
+
+    <div id="result"></div>
+
+  </div>
+
+  <article class="page-content" style="max-width: 780px;">
+
+    <h2>What this tests</h2>
+    <p>This page is the <strong>same OTP flow</strong> as the Voicall Android app. When you enter your phone number:</p>
+    <ol>
+      <li>Your phone number is sent to the Voicall backend on Render</li>
+      <li>The backend generates a random 6-digit code</li>
+      <li>The code is sent via SMS through <strong>Termii</strong>, from the <strong>Voicall</strong> sender ID</li>
+      <li>You receive the SMS and enter the 6-digit code</li>
+      <li>The backend verifies the code and returns success</li>
+    </ol>
+
+    <h2>OTP details</h2>
+    <table>
+      <tr><th>Code length</th><td>6 numeric digits</td></tr>
+      <tr><th>Valid for</th><td>5 minutes</td></tr>
+      <tr><th>Verification attempts</th><td>3 per code</td></tr>
+      <tr><th>Sender ID</th><td>Voicall</td></tr>
+      <tr><th>Purpose</th><td>User authentication only — no marketing</td></tr>
+    </table>
+
+    <h2>Using this page as a Termii reviewer</h2>
+    <p>If you are a Termii reviewer:</p>
+    <ol>
+      <li>Enter <strong>your own Nigerian phone number</strong> above</li>
+      <li>Click <strong>Send OTP</strong></li>
+      <li>You will receive an SMS from <strong>Voicall</strong> with a 6-digit code</li>
+      <li>Enter that code and click <strong>Verify</strong></li>
+      <li>You should see "Verified" — the OTP flow works as expected</li>
+    </ol>
+    <p>The <strong>only</strong> SMS sent is the 6-digit OTP — transactional, user-triggered. No marketing messages, no bulk sends.</p>
+
+    <h2>Contact</h2>
+    <p>
+      <strong>Voicall is a product of Xen Limited</strong><br>
+      No 3 Tudun Wada, Katsina, Katsina State, Nigeria<br>
+      Email: <a href="mailto:xentechnologies@gmail.com">xentechnologies@gmail.com</a><br>
+      Phone: <a href="tel:+2348132048409">+234 813 204 8409</a>
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Voicall</h3>
+      <p>A voice calling app for Nigeria. Call your people over data — no airtime, no chat, just calls.</p>
+      <p style="font-size: 13px; color: #6F7976;">Voicall is a product of Xen Limited.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="/products/">Voicall</a></li>
+        <li><a href="/authentication/">Authentication</a></li>
+        <li><a href="/#download">Download</a></li>
+        <li><a href="/otp-test/">OTP test</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About Xen Limited</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Xen Limited. Voicall is a product of Xen Limited.</span>
+    <span>Not for emergency calls — dial 112.</span>
+  </div>
+</footer>
+
+<script>
+  const API_BASE = 'https://voicall-api.onrender.com';
+
+  function setResult(text, cls) {
+    const el = document.getElementById('result');
+    el.textContent = text;
+    el.className = 'otp-result ' + cls;
+  }
+
+  async function sendOtp() {
+    const phone = document.getElementById('phone').value.trim();
+    if (phone.length < 10) {
+      setResult('Please enter a valid Nigerian phone number (e.g. 08132048409).', 'err');
+      return;
+    }
+
+    const btn = document.getElementById('sendBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    setResult('Sending OTP via SMS…', 'info');
+
+    try {
+      const res = await fetch(`${API_BASE}/auth/request-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone }),
+      });
+
+      if (res.ok) {
+        document.getElementById('step2').style.display = 'block';
+        setResult('OTP sent. Check the SMS on that phone.', 'ok');
+        btn.textContent = 'Resend OTP';
+      } else {
+        const body = await res.text();
+        setResult('Could not send OTP (HTTP ' + res.status + '). ' + body, 'err');
+      }
+    } catch (e) {
+      setResult('Network error: ' + e.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function verifyOtp() {
+    const phone = document.getElementById('phone').value.trim();
+    const pin = document.getElementById('otp').value.trim();
+
+    if (pin.length !== 6) {
+      setResult('Enter the full 6-digit code from the SMS.', 'err');
+      return;
+    }
+
+    const btn = document.getElementById('verifyBtn');
+    btn.disabled = true;
+    btn.textContent = 'Verifying…';
+    setResult('Verifying OTP…', 'info');
+
+    try {
+      const res = await fetch(`${API_BASE}/auth/verify-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, pin }),
+      });
+
+      if (res.ok) {
+        setResult('✅ Verified — the OTP code is correct. This proves the OTP flow works end to end.', 'ok');
+        btn.textContent = 'Verified ✓';
+        document.getElementById('otp').disabled = true;
+      } else {
+        const body = await res.text();
+        setResult('Verification failed — ' + (body || 'HTTP ' + res.status), 'err');
+        btn.disabled = false;
+        btn.textContent = 'Verify';
+      }
+    } catch (e) {
+      setResult('Network error: ' + e.message, 'err');
+      btn.disabled = false;
+      btn.textContent = 'Verify';
+    }
+  }
+</script>
+</body>
+</html>
